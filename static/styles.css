@@ -1,0 +1,105 @@
+:root {
+  --ink: #1f2933;
+  --paper: #f7f8fa;
+  --line: #cbd5e1;
+  --accent: #0f766e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 10px clamp(16px, 5vw, 64px);
+  border-bottom: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.site-header nav { display: flex; gap: 20px; }
+
+.site-header a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.brand { font-size: 1.25rem; }
+
+main { padding: clamp(24px, 5vw, 64px); }
+
+.vote-shell, .results-shell { max-width: 960px; margin: 0 auto; }
+
+h1 { margin: 0 0 24px; font-size: clamp(1.8rem, 4vw, 3rem); }
+
+.status { min-height: 24px; color: #9f1239; font-weight: 700; }
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 18px;
+}
+
+.colour-choice {
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.colour-choice:hover { border-color: var(--accent); }
+
+.colour-choice:focus-visible, a:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 4px;
+}
+
+.swatch {
+  display: block;
+  width: 100%;
+  min-height: clamp(180px, 35vw, 360px);
+  border: 1px solid #667085;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.versus { align-self: center; font-weight: 700; }
+
+table { width: 100%; border-collapse: collapse; background: #ffffff; }
+
+caption { text-align: left; margin-bottom: 12px; font-weight: 700; }
+
+th, td { padding: 12px; border-bottom: 1px solid var(--line); text-align: right; }
+th:first-child { text-align: left; }
+
+.result-swatch {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 10px;
+  border: 1px solid #667085;
+  vertical-align: middle;
+}
+
+.empty-note { color: #475569; }
+
+@media (max-width: 620px) {
+  .pair { grid-template-columns: 1fr; }
+  .versus { text-align: center; }
+  .swatch { min-height: 150px; }
+  table { font-size: 0.9rem; }
+  th, td { padding: 8px 5px; }
+}

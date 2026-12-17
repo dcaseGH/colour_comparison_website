@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Colour Voting Results{% endblock %}
+{% block content %}
+<section class="results-shell" aria-labelledby="results-heading">
+  <h1 id="results-heading">Colour results</h1>
+  {% if error %}
+  <div id="status" class="status" role="status" aria-live="polite">{{ error }}</div>
+  {% elif results %}
+  <table>
+    <caption>Votes and comparison percentages for all ten colours</caption>
+    <thead>
+      <tr>
+        <th scope="col">Colour</th>
+        <th scope="col">Selections</th>
+        <th scope="col">Overall share</th>
+        <th scope="col">Pairwise wins</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for result in results %}
+      <tr>
+        <th scope="row"><span class="result-swatch" style="background-color: {{ result.hex_value }}"></span>{{ result.name }}</th>
+        <td>{{ result.selection_count }}</td>
+        <td>{{ "%.1f"|format(result.overall_selection_share) }}%</td>
+        <td>{{ "%.1f"|format(result.pairwise_win_percentage) }}%</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if results and results[0].appearances is defined %}
+  <p class="empty-note">Overall share is based on all submitted selections. Pairwise wins are based on appearances in pairs.</p>
+  {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

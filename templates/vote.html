@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Vote - Colour Pair{% endblock %}
+{% block content %}
+<section class="vote-shell" aria-labelledby="vote-heading">
+  <h1 id="vote-heading">Choose your preferred colour</h1>
+  <div id="status" class="status" role="status" aria-live="polite">
+    {% if error %}{{ error }}{% endif %}
+  </div>
+  {% if first is defined and second is defined %}
+  <form class="pair" method="post" action="{{ url_for('submit_vote') }}">
+    <input type="hidden" name="submission_id" value="{{ submission_id }}">
+    <button class="colour-choice" type="submit" name="selected_colour_id" value="{{ first.id }}"
+            aria-label="Vote for {{ first.name }}">
+      <span class="swatch" style="background-color: {{ first.hex_value }}"></span>
+      <strong>{{ first.name }}</strong>
+    </button>
+    <span class="versus" aria-hidden="true">or</span>
+    <button class="colour-choice" type="submit" name="selected_colour_id" value="{{ second.id }}"
+            aria-label="Vote for {{ second.name }}">
+      <span class="swatch" style="background-color: {{ second.hex_value }}"></span>
+      <strong>{{ second.name }}</strong>
+    </button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}
